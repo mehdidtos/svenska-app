@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#005b99">
+<meta name="description" content="An 8-week beginner Swedish course: phrases, flashcards, listening, reading and speaking.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Svenska">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Svenska steg för steg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly coach app; short labels, instant feedback, small wins
+   IDEA: a native phone app for learning Swedish, like the ones on your home screen
+   PICTURE: Today screen: streak, progress ring, today's lesson card, daily goal rings
+   COLOUR and TYPE: Swedish blue, white cards on soft grey, sunny yellow accent; Figtree
+   LAYOUT: phone-width app shell, large title bar, scrolling screen, fixed bottom tab bar */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f6,#070f18);--card:light-dark(#fff,#121f2d);--ink:light-dark(#0f1d2a,#eaf1f7);--mute:light-dark(#5d6d7c,#93a7b9);--blue:#005b99;--blue2:light-dark(#005b99,#4aa8ff);--yel:#ffcd00;--line:light-dark(#e1e7ed,#1f3144);--ok:light-dark(#178a4c,#5fd08e);--bad:light-dark(#c0362c,#ff8a80);--soft:light-dark(#e6f0f8,#0f2a42);--sh:0 1px 2px rgba(0,30,60,.06),0 4px 14px rgba(0,30,60,.06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:light-dark(#d7e3ee,#02070c);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.app{max-width:460px;margin:0 auto;min-height:100dvh;background:var(--bg);position:relative;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+@media(min-width:520px){.app{box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(0,30,60,.18)}}
+.top{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:calc(10px + env(safe-area-inset-top)) 18px 10px;display:flex;align-items:flex-end;gap:10px}
+.top h1{font-size:32px;line-height:1.05;margin:0;font-weight:800;flex:1}
+.top .sub{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.pill{display:inline-flex;align-items:center;gap:4px;background:var(--card);border-radius:20px;padding:6px 12px;font-weight:700;box-shadow:var(--sh);white-space:nowrap}
+.pill svg{width:18px;height:18px;fill:#ff8a00}
+.scr{padding:6px 16px 20px}
+.hide{display:none!important}
+.card{background:var(--card);border-radius:20px;padding:16px;margin:12px 0;box-shadow:var(--sh)}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);margin:20px 4px 6px}
+h2{font-size:22px;line-height:1.15;margin:0 0 4px}
+p{margin:0}
+.mute{color:var(--mute)}
+button,select{font:inherit;min-height:44px;border-radius:14px;border:0;background:var(--soft);color:var(--ink);padding:0 16px;cursor:pointer;font-weight:600}
+button:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.pri{background:var(--blue);color:#fff}
+.wide{width:100%}
+.row{display:flex;gap:8px;align-items:center}
+.ic{width:44px;padding:0;flex:none;display:grid;place-items:center;border-radius:50%}
+.ic svg{width:20px;height:20px;fill:currentColor}
+/* hero */
+.hero{background:var(--blue);color:#fff;display:flex;gap:16px;align-items:center}
+.ring{width:92px;height:92px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:22px}
+.hero small{opacity:.85}
+.go{display:flex;gap:14px;align-items:center}
+.go .ico{width:52px;height:52px;border-radius:16px;background:var(--yel);display:grid;place-items:center;flex:none}
+.go .ico svg{width:26px;height:26px;fill:#0f1d2a}
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.goal{background:none;padding:6px 0;height:auto;display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--ink)}
+.gr{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+.gr i{width:42px;height:42px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.gr svg{width:20px;height:20px;fill:var(--c)}
+/* grouped list */
+.list{background:var(--card);border-radius:20px;box-shadow:var(--sh);overflow:hidden;margin:10px 0}
+.li{display:flex;gap:10px;align-items:center;padding:12px 12px 12px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.li:last-child{border-bottom:0}
+.li>div{flex:1}
+.li .sv{font-weight:700;font-size:17px}.li .en{color:var(--mute);font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;margin:0 -16px;padding-inline:16px}
+.chips button{flex:none;background:var(--card);box-shadow:var(--sh);border-radius:22px}
+.chips .on{background:var(--ink);color:var(--bg)}
+/* week */
+.wk summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center}
+.wk summary::-webkit-details-marker{display:none}
+.num{width:36px;height:36px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-weight:800;flex:none}
+.wk.cur .num{background:var(--yel);color:#0f1d2a}.wk.fin .num{background:var(--ok);color:#fff}
+.wk summary div{flex:1}
+label.t{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer;border-bottom:1px solid var(--line)}
+label.t input{width:22px;height:22px;margin-top:1px;accent-color:var(--blue);flex:none}
+.tip{background:light-dark(#fff6cc,#2a2510);border-radius:14px;padding:10px 12px;font-size:15px;margin-top:10px}
+/* flashcard */
+.flip{perspective:1200px;margin:12px 0;cursor:pointer}
+.inner{position:relative;height:280px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:grid;place-content:center;text-align:center;padding:20px;box-shadow:var(--sh);background:var(--card)}
+.face.back{transform:rotateY(180deg);background:var(--blue);color:#fff}
+.face b{font-size:clamp(30px,9vw,42px);line-height:1.1}
+.face small{display:block;margin-top:10px;opacity:.75;font-size:14px}
+.minibar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px}
+.minibar i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bad{background:light-dark(#fde8e6,#3a1714);color:var(--bad)}.good{background:var(--ok);color:#fff}
+/* listen */
+.play{width:120px;height:120px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;margin:10px auto;box-shadow:0 10px 30px rgba(0,91,153,.35)}
+.play svg{width:52px;height:52px;fill:#fff}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts button{background:var(--card);box-shadow:var(--sh);text-align:left;padding:12px 16px;height:auto;min-height:54px;border:2px solid transparent}
+.opts .right{border-color:var(--ok);color:var(--ok)}.opts .wrong{border-color:var(--bad);color:var(--bad)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--soft);border-radius:14px;padding:4px;gap:4px}
+.seg button{background:none;min-height:38px;border-radius:10px;font-size:15px}
+.seg .on{background:var(--card);box-shadow:var(--sh)}
+.s{cursor:pointer;border-bottom:2px dotted var(--yel)}
+.tr{color:var(--mute);font-size:14px;display:none}.show .tr{display:block}
+.feed{text-align:center;font-weight:700;min-height:24px;margin-top:10px}
+/* tab bar */
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,460px);z-index:6;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabs a{display:grid;justify-items:center;gap:2px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:600;padding:4px 0;min-height:48px}
+.tabs svg{width:24px;height:24px;fill:currentColor}
+.tabs a.on{color:var(--blue2)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:700;opacity:0;transition:.3s;z-index:9;pointer-events:none;width:max-content;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.scr{animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.scr{animation:none}.inner{transition:none}.toast{transition:none}}
+a{color:var(--blue2)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><h1 id="title"><span class="sub" id="subt"></span><span id="ttl">Today</span></h1><span class="pill" id="streak"></span></div>
+  <p id="voiceNote" class="tip hide" style="margin:6px 16px 0">No Swedish voice on this device, so audio may sound off. iPhone: Settings › Accessibility › Spoken Content › Voices › Swedish. Android: Settings › Text‑to‑speech › add Swedish.</p>
+
+  <section class="scr" id="v-today">
+    <div class="card hero">
+      <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="4"/><circle id="ringc" cx="18" cy="18" r="15.5" fill="none" stroke="#ffcd00" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg><b id="pct">0%</b></div>
+      <div><small>Your course</small><h2 id="wkTitle" style="color:#fff"></h2><small id="wkSub"></small></div>
+    </div>
+    <div class="card go hide" id="install"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" style="fill:#fff"><path d="M12 3v10.2l3.6-3.6L17 11l-5 5-5-5 1.4-1.4 3.6 3.6V3zM5 19h14v2H5z"/></svg></span><div style="flex:1"><b>Install the app</b><p class="mute" style="font-size:14px" id="installTxt">Add Svenska to your home screen. It works offline too.</p></div><button class="pri" id="installBtn">Install</button></div>
+    <div class="lbl">Today's goals</div>
+    <div class="card"><div class="goals" id="goals"></div></div>
+    <div class="lbl">Next up</div>
+    <div class="card go" id="next" role="button" tabindex="0"></div>
+    <div class="lbl">8‑week plan</div>
+    <div id="weeks"></div>
+    <div class="lbl">On weekends</div>
+    <div class="card"><p>Try real Swedish: one story on <a href="https://8sidor.se">8 Sidor</a> (easy‑Swedish news), <a href="https://sverigesradio.se/klartext">Klartext</a> (slow radio news), or kids' shows on SVT Barn with Swedish subtitles. Living in Sweden? Ask your municipality about free SFI classes.</p></div>
+  </section>
+
+  <section class="scr hide" id="v-phrases">
+    <div class="chips" id="pcats"></div>
+    <div class="list" id="plist"></div>
+    <p class="mute" style="font-size:14px;padding:0 4px">Tap a row to hear it. The turtle plays it slowly; say it back each time.</p>
+  </section>
+
+  <section class="scr hide" id="v-cards">
+    <div class="chips" id="wcats"></div>
+    <div class="flip" id="fc" tabindex="0" role="button" aria-label="Flip card"><div class="inner"><div class="face" id="ff"></div><div class="face back" id="fb"></div></div></div>
+    <div class="two" id="wbtns"><button class="bad" id="wagain">Again</button><button class="good" id="wknow">I know it</button></div>
+    <div class="row" style="margin-top:12px"><button class="ic" id="wplay" aria-label="Play word"></button><button id="wdir" style="flex:1">Swedish → English</button><button id="wreset">Reset</button></div>
+    <div class="card"><div class="row"><b style="flex:1" id="wstat"></b></div><div class="minibar"><i id="wbar"></i></div><p class="mute" style="font-size:14px;margin-top:8px">Nouns come with <b>en</b> or <b>ett</b>. Learn it together with the word.</p></div>
+  </section>
+
+  <section class="scr hide" id="v-listen">
+    <div class="seg" id="lmode"><button data-m="p" class="on">Phrases</button><button data-m="w">Words</button><button data-m="n">Numbers</button></div>
+    <button class="play" id="lplay" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+    <div class="row" style="justify-content:center"><button id="lslow">Play slowly</button></div>
+    <div class="opts" id="lopts"></div>
+    <p class="feed" id="lsv"></p>
+    <button class="pri wide hide" id="lnext" style="margin-top:10px">Continue</button>
+  </section>
+
+  <section class="scr hide" id="v-read"><div id="texts"></div></section>
+
+  <section class="scr hide" id="v-speak">
+    <div class="seg" id="sseg"><button data-s="rp" class="on">Role‑play</button><button data-s="snd">Sounds</button><button data-s="tip">How to</button></div>
+    <div id="s-rp">
+      <div class="chips" id="rcats" style="margin-top:12px"></div>
+      <div class="card" style="text-align:center;padding:28px 18px">
+        <p class="mute">Say this in Swedish, out loud</p>
+        <p id="rq" style="font-size:24px;font-weight:800;margin:8px 0 14px"></p>
+        <p id="ra" class="hide" style="font-size:26px;font-weight:800;color:var(--blue2);margin:0 0 14px"></p>
+        <p class="mute" id="rn" style="font-size:14px"></p>
+      </div>
+      <div class="two"><button class="pri" id="rshow">Reveal &amp; hear</button><button id="rnext">Next</button></div>
+    </div>
+    <div id="s-snd" class="hide"><div class="list" id="sounds"></div></div>
+    <div id="s-tip" class="hide"><div class="card"><h2>Shadowing</h2><p style="margin-top:6px">Play a phrase, then repeat it <b>immediately</b>, copying speed and melody, not just the words. Three times each.</p><h2 style="margin-top:16px">Record yourself</h2><p style="margin-top:6px">Once a week, record 5 phrases in your phone's voice memo app and compare them with the audio here.</p><h2 style="margin-top:16px">Copy the tune</h2><p style="margin-top:6px">Swedish has a sing‑song pitch accent: <span class="s" data-say="anden">anden</span> can be "the duck" or "the spirit" depending on the melody.</p><h2 style="margin-top:16px">Talk to yourself</h2><p style="margin-top:6px">Each evening say three sentences about your day: <span class="s" data-say="Idag drack jag kaffe.">Idag drack jag kaffe.</span></p></div></div>
+  </section>
+</div>
+
+<nav class="tabs" id="tabs">
+  <a href="#today"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Today</a>
+  <a href="#phrases"><svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/></svg>Phrases</a>
+  <a href="#cards"><svg viewBox="0 0 24 24"><path d="M8 3h11a1 1 0 0 1 1 1v13h-2V5H8zM4 7h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/></svg>Cards</a>
+  <a href="#listen"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2v-8H5v-1a7 7 0 0 1 14 0v1h-2v8h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg>Listen</a>
+  <a href="#read"><svg viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 2 3 3 0 0 1 3-2h6v14h-6a2 2 0 0 0-2 2h-2a2 2 0 0 0-2-2H3z"/></svg>Read</a>
+  <a href="#speak"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg>Speak</a>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SPK='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const SLOW='<svg viewBox="0 0 24 24"><path d="M19 12c0-3.9-3.1-7-7-7s-7 3.1-7 7H3v2h18v-2h-2zm-2 0H7c0-2.8 2.2-5 5-5s5 2.2 5 5zM6 15h3v3H6zm9 0h3v3h-3z"/></svg>';
+const FLAME='<svg viewBox="0 0 24 24"><path d="M12 2s5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z"/></svg>';
+
+/* speech */
+let svVoice=null;
+function pickVoice(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();svVoice=v.find(x=>/^sv/i.test(x.lang))||null;$('#voiceNote').classList.toggle('hide',!!svVoice||!v.length)}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,slow){try{if(!('speechSynthesis' in window)){$('#voiceNote').classList.remove('hide');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/…/g,''));u.lang='sv-SE';if(svVoice)u.voice=svVoice;u.rate=slow?.6:.9;speechSynthesis.speak(u)}catch(e){}}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-say]');if(el){e.stopPropagation();say(el.dataset.say,el.dataset.slow==='1')}},true);
+
+/* state */
+let S={done:{},known:{},days:{},day:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('svCourse')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('svCourse',JSON.stringify(S))}catch(e){}};
+const dkey=d=>d.toISOString().slice(0,10);
+const today=dkey(new Date());
+if(S.day.date!==today)S.day={date:today,w:0,l:0,r:0,s:0};
+const GOALS=[['w','Cards',8,'#005b99','M8 3h11a1 1 0 0 1 1 1v13h-2V5H8zM4 7h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z','cards'],['l','Listen',6,'#7a4cc2','M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h2v-8H5v-1a7 7 0 0 1 14 0v1h-2v8h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z','listen'],['r','Read',5,'#d17a00','M3 5h6a3 3 0 0 1 3 2 3 3 0 0 1 3-2h6v14h-6a2 2 0 0 0-2 2h-2a2 2 0 0 0-2-2H3z','read'],['s','Speak',4,'#178a4c','M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z','speak']];
+function streak(){let n=0,d=new Date();if(!S.days[dkey(d)])d.setDate(d.getDate()-1);while(S.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)}
+function bump(k){const g=GOALS.find(x=>x[0]===k);const before=S.day[k];S.day[k]++;if(!S.days[today]){S.days[today]=1;toast('Day '+streak()+' streak. Bra jobbat!')}if(before<g[2]&&S.day[k]>=g[2]){const all=GOALS.every(x=>S.day[x[0]]>=x[2]);toast(all?'All daily goals done. Fantastiskt!':g[1]+' goal done!')}save();renderTop()}
+function renderTop(){$('#streak').innerHTML=FLAME+streak()}
+
+const PH=[
+{c:'Greetings',i:[['Hej!','Hi! / Hello!'],['Hej då!','Bye!'],['God morgon!','Good morning!'],['God kväll!','Good evening!'],['Hur mår du?','How are you?'],['Jag mår bra, tack. Och du?','I\'m fine, thanks. And you?'],['Vad heter du?','What\'s your name?'],['Jag heter …','My name is …'],['Trevligt att träffas!','Nice to meet you!'],['Vi ses!','See you!']]},
+{c:'Polite',i:[['Tack!','Thanks!'],['Tack så mycket!','Thank you very much!'],['Varsågod.','Here you go / You\'re welcome.'],['Ursäkta.','Excuse me.'],['Förlåt.','Sorry.'],['Ingen fara.','No worries.'],['Ja, gärna.','Yes, please (gladly).'],['Nej tack.','No, thank you.']]},
+{c:'Café & shop',i:[['En kaffe, tack.','A coffee, please.'],['Jag skulle vilja ha …','I would like …'],['Vad kostar det?','How much does it cost?'],['Kan jag betala med kort?','Can I pay by card?'],['Ska vi fika?','Shall we have a coffee break (fika)?'],['Det var gott!','That was tasty!'],['Notan, tack.','The bill, please.'],['Har ni …?','Do you have …?']]},
+{c:'Getting around',i:[['Var ligger stationen?','Where is the station?'],['Var är toaletten?','Where is the toilet?'],['Till vänster.','To the left.'],['Till höger.','To the right.'],['Rakt fram.','Straight ahead.'],['Hur kommer jag till centrum?','How do I get to the city centre?'],['En biljett till Göteborg, tack.','A ticket to Gothenburg, please.'],['När går tåget?','When does the train leave?']]},
+{c:'When stuck',i:[['Jag förstår inte.','I don\'t understand.'],['Kan du prata långsammare?','Can you speak more slowly?'],['Kan du upprepa?','Can you repeat?'],['Vad betyder det?','What does that mean?'],['Hur säger man … på svenska?','How do you say … in Swedish?'],['Pratar du engelska?','Do you speak English?'],['Jag lär mig svenska.','I\'m learning Swedish.']]},
+{c:'About me',i:[['Jag kommer från …','I come from …'],['Jag bor i Stockholm.','I live in Stockholm.'],['Jag jobbar som …','I work as …'],['Jag är trettio år gammal.','I am thirty years old.'],['Jag gillar att läsa.','I like to read.'],['Jag har två barn.','I have two children.']]}
+];
+const WD={
+'Numbers':[['en / ett','one'],['två','two'],['tre','three'],['fyra','four'],['fem','five'],['sex','six'],['sju','seven'],['åtta','eight'],['nio','nine'],['tio','ten'],['tjugo','twenty'],['hundra','hundred']],
+'Days & time':[['måndag','Monday'],['tisdag','Tuesday'],['onsdag','Wednesday'],['torsdag','Thursday'],['fredag','Friday'],['lördag','Saturday'],['söndag','Sunday'],['idag','today'],['imorgon','tomorrow'],['igår','yesterday'],['nu','now'],['klockan','the clock / o\'clock']],
+'Food & drink':[['vatten','water'],['mjölk','milk'],['ett bröd','a bread / loaf'],['en ost','a cheese'],['smör','butter'],['ett äpple','an apple'],['kaffe','coffee'],['te','tea'],['en kanelbulle','a cinnamon bun'],['en smörgås','a sandwich']],
+'People':[['en mamma','a mum'],['en pappa','a dad'],['ett barn','a child'],['en vän','a friend'],['en man','a man'],['en kvinna','a woman'],['jag','I'],['du','you'],['han / hon','he / she'],['vi','we']],
+'Home':[['ett hus','a house'],['en lägenhet','an apartment'],['ett rum','a room'],['ett kök','a kitchen'],['en säng','a bed'],['en dörr','a door'],['ett bord','a table'],['en stol','a chair']],
+'Verbs':[['vara – är','to be – am/is/are'],['ha – har','to have – has'],['gå – går','to go/walk – goes'],['äta – äter','to eat – eats'],['dricka – dricker','to drink – drinks'],['prata – pratar','to talk – talks'],['bo – bor','to live – lives'],['vilja – vill','to want – want(s)'],['kunna – kan','can – can'],['förstå – förstår','to understand – understands']],
+'Describing':[['stor','big'],['liten','small'],['bra','good'],['dålig','bad'],['varm','warm'],['kall','cold'],['ny','new'],['gammal','old'],['god','tasty / good'],['snabb','fast']]
+};
+const WEEKS=[
+{t:'Sounds & hello',g:'Say hello, introduce yourself, count to 10.',k:['Speak › Tricky sounds: all vowels incl. å, ä, ö','Phrases › Greetings, shadow each 3×','Cards › Numbers','Listen › Numbers: 5 in a row'],tip:'Swedish is mostly spelled as it sounds. A vowel is long before one consonant (tak, roof) and short before two (tack, thanks).'},
+{t:'Polite & café',g:'Order, pay and thank people.',k:['Phrases › Polite and Café & shop','Cards › Food & drink','Speak › Role‑play: Café','Read › "Fika"'],tip:'Nouns are en‑words (most) or ett‑words. Always learn the little word: en kaffe, ett äpple.'},
+{t:'Me & my people',g:'Talk about where you live, work and your family.',k:['Phrases › About me','Cards › People','Read › "Anna"','Say 5 true sentences about yourself out loud'],tip:'Verbs don\'t change with the person: jag bor, du bor, hon bor, vi bor. Present tense usually ends in ‑r.'},
+{t:'Days & time',g:'Say what day it is and when things happen.',k:['Cards › Days & time','Listen › Words: 8 in a row','Say your week out loud: "På måndag jobbar jag…"','Weekend: one 8 Sidor article'],tip:'"Klockan halv tio" means 9:30, half to ten, not half past ten.'},
+{t:'Getting around',g:'Ask for directions and buy a ticket.',k:['Phrases › Getting around','Read › "At the station"','Speak › Role‑play: Out & about','Learn question words: vad, var, när, hur, vem, varför'],tip:'Questions flip the verb first: Du bor här → Bor du här?'},
+{t:'Shopping & food',g:'Handle a shop or restaurant visit from start to end.',k:['Phrases › When stuck','Cards › Verbs','Listen › Phrases: 10 in a row','Weekend: listen to Klartext twice'],tip:'The V2 rule: the verb is always the 2nd idea. Idag dricker jag kaffe (Today drink I coffee).'},
+{t:'Home & routine',g:'Describe your home and your day.',k:['Cards › Home and Describing','Read all three texts aloud, without translation','Say your daily routine in 6 sentences','Record yourself and compare with the audio'],tip:'Negation: "inte" goes after the verb. Jag dricker inte kaffe.'},
+{t:'Put it together',g:'Hold a 2‑minute simple conversation.',k:['Review every phrase set; mark weak ones','Cards: reach "known" on all sets','Have a real chat: a café, a friend, or a language exchange','Plan next steps: SFI, a course, or a tutor'],tip:'Ask Swedes to keep speaking Swedish with you: "Kan vi prata svenska? Jag övar." (Can we speak Swedish? I\'m practising.)'}
+];
+const TEXTS=[
+{t:'Anna',s:[['Hej! Jag heter Anna.','Hi! My name is Anna.'],['Jag bor i Uppsala, nära Stockholm.','I live in Uppsala, near Stockholm.'],['Jag jobbar på ett kafé.','I work at a café.'],['På morgonen dricker jag kaffe och äter en smörgås.','In the morning I drink coffee and eat a sandwich.'],['På helgen gillar jag att promenera i skogen.','At the weekend I like to walk in the forest.']],gl:'nära = near · helgen = the weekend · skogen = the forest · "På morgonen dricker jag": verb second!',q:[['Where does Anna live?',['Uppsala','Stockholm','Gothenburg'],0],['What does she drink in the morning?',['Tea','Coffee','Milk'],1]]},
+{t:'Fika',s:[['Klockan tre är det fika.','At three o\'clock it\'s fika (coffee break).'],['Erik dricker te och Sara dricker kaffe.','Erik drinks tea and Sara drinks coffee.'],['De äter kanelbullar.','They eat cinnamon buns.'],['– Vill du ha en bulle till? frågar Sara.','"Do you want one more bun?" Sara asks.'],['– Ja, gärna! svarar Erik. Den är jättegod.','"Yes please!" Erik answers. "It\'s really tasty."']],gl:'en … till = one more … · gärna = gladly · jätte‑ = really/huge (jättegod, jättebra)',q:[['What does Erik drink?',['Coffee','Water','Tea'],2],['What time is fika?',['3 o\'clock','2 o\'clock','10 o\'clock'],0]]},
+{t:'At the station',s:[['– Ursäkta, var går tåget till Göteborg?','"Excuse me, where does the train to Gothenburg leave from?"'],['– Spår fyra, till vänster.','"Platform four, to the left."'],['– Tack! När går tåget?','"Thanks! When does the train leave?"'],['– Klockan halv tio.','"At half past nine."'],['– Tack så mycket! – Varsågod.','"Thank you very much!" "You\'re welcome."']],gl:'ett spår = a platform/track · halv tio = 9:30 (half to ten)',q:[['Which platform?',['Two','Four','Ten'],1],['When does the train leave?',['10:30','9:00','9:30'],2]]}
+];
+const SOUNDS=[
+['Long vs short','Long vowel before one consonant, short before two.','tak · tack'],
+['å','Like the "o" in British "more", lips rounded.','gå · båt'],
+['ä','Like "e" in "bed", a bit longer.','äta · här'],
+['ö','Like "u" in "fur" with rounded lips.','öl · söt'],
+['y','Say "ee", then push your lips forward.','ny · by'],
+['u','A tight, rounded "ew", very Swedish.','hus · du'],
+['o','Often like "oo" in "moon".','bo · sol'],
+['sj‑sound','A breathy, whooshing "hw"/"sh". Spelled sj, skj, stj, sk+soft vowel.','sju · sjö · stjärna · skön'],
+['tj‑sound','A soft "sh". Spelled tj, and k before e, i, y, ä, ö.','tjugo · kyrka · köpa'],
+['soft g','g before e, i, y, ä, ö sounds like "y".','ge · göra · gärna'],
+['j‑sound','j, dj, gj, hj, lj all sound like English "y".','ja · djur · hjälp'],
+['rs','Usually becomes "sh".','först · Lars']
+];
+const RP={'Café':[['Say hi','Hej!'],['Ask for a coffee','En kaffe, tack.'],['Ask how much it costs','Vad kostar det?'],['Ask to pay by card','Kan jag betala med kort?'],['Say it was tasty','Det var gott!'],['Say thank you very much','Tack så mycket!']],
+'Meeting someone':[['Ask their name','Vad heter du?'],['Say your name is Alex','Jag heter Alex.'],['Say you live in Stockholm','Jag bor i Stockholm.'],['Say you are learning Swedish','Jag lär mig svenska.'],['Say nice to meet you','Trevligt att träffas!'],['Ask how they are','Hur mår du?']],
+'Out & about':[['Say excuse me','Ursäkta.'],['Ask where the toilet is','Var är toaletten?'],['Ask them to speak slower','Kan du prata långsammare?'],['Say you don\'t understand','Jag förstår inte.'],['Buy a ticket to Gothenburg','En biljett till Göteborg, tack.'],['Ask when the train leaves','När går tåget?']]};
+
+
+
+const rowBtns=t=>`<button class="ic" data-say="${esc(t)}" data-slow="1" aria-label="Play slowly">${SLOW}</button>`;
+
+/* today */
+function curWeek(){return WEEKS.findIndex((w,i)=>w.k.some((_,j)=>!S.done[i+'-'+j]))}
+const ROUTE={'Cards':'cards','Phrases':'phrases','Words':'cards','Listen':'listen','Read':'read','Speak':'speak'};
+function renderToday(){
+ const total=WEEKS.length*4,n=Object.values(S.done).filter(Boolean).length,p=Math.round(n/total*100),cur=curWeek();
+ $('#ringc').setAttribute('stroke-dasharray',p+' 100');$('#ringc').style.opacity=p?1:0;$('#pct').textContent=p+'%';
+ $('#wkTitle').textContent=cur<0?'Course complete!':`Week ${cur+1}: ${WEEKS[cur].t}`;
+ $('#wkSub').textContent=cur<0?'Grattis! Keep the daily routine going.':WEEKS[cur].g;
+ $('#goals').innerHTML=GOALS.map(([k,l,t,c,d,h])=>`<a class="goal" href="#${h}" style="text-decoration:none"><span class="gr" style="--c:${c};--p:${Math.min(100,S.day[k]/t*100)}"><i><svg viewBox="0 0 24 24"><path d="${d}"/></svg></i></span>${l}<span class="mute" style="font-size:13px">${Math.min(S.day[k],t)}/${t}</span></a>`).join('');
+ if(cur<0){$('#next').innerHTML='<div><b>Everything ticked.</b><p class="mute">Review any set in Cards or Listen.</p></div>';$('#next').dataset.go='cards'}
+ else{const j=WEEKS[cur].k.findIndex((_,j)=>!S.done[cur+'-'+j]),task=WEEKS[cur].k[j],sec=task.split(' ›')[0];const go=ROUTE[sec]||'today';
+  $('#next').innerHTML=`<span class="ico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><div style="flex:1"><b>${esc(task)}</b><p class="mute" style="font-size:14px">Week ${cur+1} · task ${j+1} of 4</p></div><button class="ic" data-done="${cur}-${j}" aria-label="Mark done"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></button>`;$('#next').dataset.go=go}
+ $('#weeks').innerHTML=WEEKS.map((w,i)=>{const d=w.k.filter((_,j)=>S.done[i+'-'+j]).length;return`<details class="card wk${i===cur?' cur':''}${d===4?' fin':''}"${i===cur&&openW[i]!==false||openW[i]?' open':''} data-w="${i}"><summary><span class="num">${i+1}</span><div><b>${esc(w.t)}</b><p class="mute" style="font-size:14px">${d}/4 done</p></div></summary><p style="margin:12px 0 4px"><b>Goal:</b> ${esc(w.g)}</p>${w.k.map((k,j)=>`<label class="t"><input type="checkbox" data-k="${i}-${j}"${S.done[i+'-'+j]?' checked':''}>${esc(k)}</label>`).join('')}<p class="tip"><b>Grammar bite:</b> ${esc(w.tip)}</p></details>`}).join('')}
+const openW={};
+$('#weeks').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.w)openW[d.dataset.w]=d.open},true);
+$('#weeks').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;S.done[k]=e.target.checked;save();renderToday();if(e.target.checked)toast('Task done!')});
+$('#next').addEventListener('click',e=>{const b=e.target.closest('[data-done]');if(b){S.done[b.dataset.done]=true;save();renderToday();toast('Task done!');return}location.hash=$('#next').dataset.go});
+$('#next').addEventListener('keydown',e=>{if(e.key==='Enter')$('#next').click()});
+
+/* phrases */
+let pc=0;
+function renderPhrases(){$('#pcats').innerHTML=PH.map((p,i)=>`<button data-i="${i}" class="${i===pc?'on':''}">${esc(p.c)}</button>`).join('');$('#plist').innerHTML=PH[pc].i.map(([s,e])=>`<div class="li" data-ph="${esc(s)}"><div><div class="sv">${esc(s)}</div><div class="en">${esc(e)}</div></div><span class="ic" style="color:var(--blue2)">${SPK}</span>${rowBtns(s)}</div>`).join('')}
+$('#pcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pc=+b.dataset.i;renderPhrases()}});
+$('#plist').addEventListener('click',e=>{const r=e.target.closest('[data-ph]');if(r){say(r.dataset.ph);bump('s')}});
+
+/* cards */
+let ready=false,wc=Object.keys(WD)[0],deck=[],rev=false;
+const svPart=s=>s.split(' – ')[0];
+function renderWcats(){$('#wcats').innerHTML=Object.keys(WD).map(k=>`<button class="${k===wc?'on':''}">${esc(k)}</button>`).join('')}
+function newDeck(){deck=WD[wc].filter(w=>!S.known[w[0]]).sort(()=>Math.random()-.5);$('#fc').classList.remove('on');showCard()}
+function showCard(){const all=WD[wc],kn=all.filter(w=>S.known[w[0]]).length;$('#wstat').textContent=`${wc}: ${kn} of ${all.length} known`;$('#wbar').style.width=(kn/all.length*100)+'%';
+ const empty=!deck.length;$('#wbtns').classList.toggle('hide',empty);
+ if(empty){$('#ff').innerHTML='<div><b>Klart!</b><small>You know this whole set. Pick another, or Reset to review.</small></div>';$('#fb').innerHTML='';$('#wplay').innerHTML='';return}
+ const[s,e]=deck[0];const f=rev?e:s,b=rev?s:e;
+ $('#ff').innerHTML=`<div><b>${esc(f)}</b><small>Tap to flip</small></div>`;$('#fb').innerHTML=`<div><b>${esc(b)}</b><small>${esc(f)}</small></div>`;
+ $('#wplay').innerHTML=SPK;$('#wplay').dataset.say=svPart(s);if(ready&&!rev)say(svPart(s))}
+$('#fc').addEventListener('click',()=>{if(!deck.length)return;const on=$('#fc').classList.toggle('on');if(on&&rev)say(svPart(deck[0][0]))});
+$('#fc').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();$('#fc').click()}});
+const nextCard=()=>{$('#fc').classList.remove('on');setTimeout(showCard,$('#fc').classList.contains('on')?0:120)};
+$('#wcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){wc=b.textContent;renderWcats();newDeck()}});
+$('#wdir').addEventListener('click',()=>{rev=!rev;$('#wdir').textContent=rev?'English → Swedish':'Swedish → English';$('#fc').classList.remove('on');showCard()});
+$('#wagain').addEventListener('click',()=>{if(!deck.length)return;deck.push(deck.shift());bump('w');nextCard()});
+$('#wknow').addEventListener('click',()=>{if(!deck.length)return;S.known[deck.shift()[0]]=1;bump('w');nextCard()});
+$('#wreset').addEventListener('click',()=>{WD[wc].forEach(w=>delete S.known[w[0]]);save();newDeck()});
+
+/* listen */
+let lm='p',lq=null,lstreak=0;
+const pool=()=>lm==='p'?PH.flatMap(p=>p.i).filter(x=>!x[0].includes('…')):lm==='n'?WD['Numbers']:Object.entries(WD).filter(([k])=>k!=='Numbers').flatMap(([,v])=>v);
+function newQ(){const P=pool();const a=P[Math.floor(Math.random()*P.length)];const o=[a,...P.filter(x=>x!==a).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);lq={a,o,done:false};$('#lsv').innerHTML=lstreak?`<span class="mute">${lstreak} in a row</span>`:'<span class="mute">Tap play, then choose</span>';$('#lnext').classList.add('hide');$('#lopts').innerHTML=o.map((x,i)=>`<button data-i="${i}">${esc(x[1])}</button>`).join('')}
+const lsay=slow=>lq&&say(svPart(lq.a[0]),slow);
+$('#lplay').addEventListener('click',()=>lsay(false));$('#lslow').addEventListener('click',()=>lsay(true));
+$('#lopts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||lq.done)return;lq.done=true;const ok=lq.o[+b.dataset.i]===lq.a;lstreak=ok?lstreak+1:0;[...$('#lopts').children].forEach((c,i)=>{if(lq.o[i]===lq.a)c.classList.add('right')});if(!ok)b.classList.add('wrong');$('#lsv').innerHTML=`<span style="color:var(${ok?'--ok':'--bad'})">${ok?'Rätt!':'Not quite.'}</span> <span data-say="${esc(svPart(lq.a[0]))}" class="s">${esc(lq.a[0])}</span>`;$('#lnext').classList.remove('hide');bump('l')});
+$('#lnext').addEventListener('click',()=>{newQ();lsay(false)});
+$('#lmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lm=b.dataset.m;[...$('#lmode').children].forEach(c=>c.classList.toggle('on',c===b));lstreak=0;newQ()});
+
+/* read */
+$('#texts').innerHTML=TEXTS.map((t,i)=>`<div class="card" id="tx${i}"><div class="row"><h2 style="flex:1">${esc(t.t)}</h2><button class="ic pri" data-say="${esc(t.s.map(x=>x[0].replace(/^– /,'')).join(' '))}" aria-label="Play whole text"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>${t.s.map(([s,e])=>`<p style="margin:12px 0;font-size:17px"><span class="s" data-rd="${esc(s.replace(/^– /,''))}">${esc(s)}</span><span class="tr">${esc(e)}</span></p>`).join('')}<p class="tip">${esc(t.gl)}</p><button data-tr="${i}" style="margin-top:10px">Show translation</button>${t.q.map((q,j)=>`<div style="margin-top:16px"><b>${esc(q[0])}</b><div class="opts" style="margin-top:6px">${q[1].map((o,k)=>`<button data-q="${i}-${j}-${k}">${esc(o)}</button>`).join('')}</div></div>`).join('')}</div>`).join('');
+$('#texts').addEventListener('click',e=>{const r=e.target.closest('[data-rd]');if(r){say(r.dataset.rd);bump('r');return}const b=e.target.closest('button');if(!b)return;if(b.dataset.tr){const c=$('#tx'+b.dataset.tr);c.classList.toggle('show');b.textContent=c.classList.contains('show')?'Hide translation':'Show translation'}if(b.dataset.q){const[i,j,k]=b.dataset.q.split('-').map(Number);const right=TEXTS[i].q[j][2];[...b.parentNode.children].forEach(c=>c.classList.remove('right','wrong'));b.classList.add(k===right?'right':'wrong');if(k===right)toast('Rätt!')}});
+
+/* speak */
+$('#sounds').innerHTML=SOUNDS.map(([n,d,ex])=>`<div class="li" style="cursor:default"><div><div class="sv">${esc(n)}</div><div class="en">${esc(d)}</div><div style="margin-top:4px">${ex.split(' · ').map(w=>`<span class="s" data-say="${esc(w)}">${esc(w)}</span>`).join(' · ')}</div></div><button class="ic" data-say="${esc(ex.split(' · ').join(', '))}" data-slow="1" aria-label="Play examples slowly">${SLOW}</button></div>`).join('');
+$('#sseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('#sseg').children].forEach(c=>c.classList.toggle('on',c===b));['rp','snd','tip'].forEach(x=>$('#s-'+x).classList.toggle('hide',x!==b.dataset.s))});
+let rc=Object.keys(RP)[0],ri=0;
+function renderRP(){$('#rcats').innerHTML=Object.keys(RP).map(k=>`<button class="${k===rc?'on':''}">${esc(k)}</button>`).join('');const[q,a]=RP[rc][ri];$('#rq').textContent=q;$('#ra').textContent=a;$('#ra').classList.add('hide');$('#rn').textContent=`${ri+1} of ${RP[rc].length}`}
+$('#rcats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){rc=b.textContent;ri=0;renderRP()}});
+$('#rshow').addEventListener('click',()=>{if($('#ra').classList.contains('hide'))bump('s');$('#ra').classList.remove('hide');say(RP[rc][ri][1])});
+$('#rnext').addEventListener('click',()=>{ri=(ri+1)%RP[rc].length;renderRP()});
+
+/* routing */
+const V={today:'Today',phrases:'Phrases',cards:'Flashcards',listen:'Listen',read:'Read',speak:'Speak'};
+const ALIAS={plan:'today',words:'cards'};
+function greet(){const h=new Date().getHours();return h<10?'God morgon!':h<18?'Hej!':'God kväll!'}
+function route(){let h=location.hash.slice(1);h=ALIAS[h]||h;const v=V[h]?h:'today';Object.keys(V).forEach(x=>$('#v-'+x).classList.toggle('hide',x!==v));document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));$('#ttl').textContent=V[v];$('#subt').textContent=v==='today'?greet():'Svenska';if(v==='today')renderToday();try{localStorage.setItem('svTab',v)}catch(e){}}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+
+
+/* install + offline */
+let deferred=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(!standalone&&ios){$('#install').classList.remove('hide');$('#installBtn').classList.add('hide');$('#installTxt').innerHTML='In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.'}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone)$('#install').classList.remove('hide')});
+$('#installBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('#install').classList.add('hide')});
+window.addEventListener('appinstalled',()=>{$('#install').classList.add('hide');toast('Installed. Välkommen!')});
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+save();renderTop();renderToday();renderPhrases();renderWcats();newDeck();newQ();renderRP();ready=true;
+if(!location.hash){try{const t=localStorage.getItem('svTab');if(t&&V[t])history.replaceState(null,'','#'+t)}catch(e){}}
+route();
+}
+</script>
+</body>
+</html>
